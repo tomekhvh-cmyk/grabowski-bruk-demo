@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { @apply bg-sand font-sans text-soil antialiased; }
+  h1, h2, h3 { @apply font-display; letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  /* kostka na mijankę, długi format jak na zdjęciu realizacji */
+  .bond {
+    background-color: #E4DACB;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='56'%3E%3Cg fill='none' stroke='%23D2C4B1' stroke-width='2'%3E%3Cpath d='M0 1H96M0 29H96M1 0V28M49 28V56'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 96px 56px;
+  }
+}
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
