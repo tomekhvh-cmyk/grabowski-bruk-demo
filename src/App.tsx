@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Camera, Clock, Facebook, MapPin, MessageSquare, Navigation, Phone, Star } from "lucide-react";
+import { Clock, Facebook, MapPin, MessageSquare, Navigation, Phone, Star } from "lucide-react";
 import rabata from "@/assets/realizacja-rabata.webp";
+import podjazdPlyty from "@/assets/podjazd-plyty.webp";
+import bramaPodjazd from "@/assets/brama-podjazd.webp";
+import placHala from "@/assets/plac-hala.webp";
+import sciezka from "@/assets/sciezka-plyty.webp";
+import taras from "@/assets/taras-plyty.webp";
+import podjazdGaraz from "@/assets/podjazd-garaz.webp";
+import ogrodzenie from "@/assets/ogrodzenie-panel.webp";
+import droga from "@/assets/droga.webp";
+import opaska from "@/assets/opaska-dom.webp";
+import skarpa from "@/assets/skarpa-koparka.webp";
 import {
   FB_URL, FIVE_STAR, HOURS, MAP_EMBED, MAPS_URL, NAME, OWNER, PHONE, PHONE_HREF, POSTAL,
   RATING, REVIEW_COUNT, REVIEWS, SMS_HREF, STREET, openStatus,
@@ -36,10 +46,6 @@ const CallButton = ({ className = "", label = `Zadzwoń: ${PHONE}` }: { classNam
   <a href={PHONE_HREF} className={`inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-md bg-edge px-6 font-semibold text-white shadow-slab transition-colors hover:bg-edge-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2 active:scale-[.98] ${className}`}>
     <Phone className="h-5 w-5" /> {label}
   </a>
-);
-
-const Pending = ({ children }: { children: ReactNode }) => (
-  <span className="inline-flex items-center rounded border border-dashed border-clay/60 px-2 py-0.5 text-xs font-medium text-clay">{children}</span>
 );
 
 /* ---------- sekcje ---------- */
@@ -82,8 +88,8 @@ function Hero() {
             Kostka ułożona równo. <span className="text-edge">Bez pośpiechu.</span>
           </h1>
           <p className="mt-5 max-w-prose text-lg leading-relaxed text-clay">
-            {NAME} z Czapli pod Gdańskiem. {OWNER} najpierw doradza, potem jego ekipa układa.
-            Wycena obejmuje usługę z materiałem albo samą usługę.
+            Podjazdy, tarasy, ogrodzenia i place. {NAME} z Czapli pod Gdańskiem: {OWNER} doradza
+            i wycenia, a jego ekipa robi całość, od podbudowy po sprzątanie.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <CallButton className="text-lg" />
@@ -97,8 +103,8 @@ function Hero() {
           </p>
         </div>
         <figure className="relative">
-          <img src={rabata} alt="Rabata z obrzeżem i białym kamieniem wśród kostki brukowej" className="aspect-[4/3] w-full rounded-[10px] object-cover shadow-slab md:aspect-[4/5]" {...{ fetchpriority: "high" }} />
-          <figcaption className="absolute bottom-3 left-3 rounded bg-stone/90 px-3 py-1.5 text-xs font-medium text-soil">Zdjęcie z wizytówki Google firmy</figcaption>
+          <img src={podjazdPlyty} alt="Podjazd z dużych płyt przed garażem domu jednorodzinnego" className="aspect-[4/3] w-full rounded-[10px] object-cover shadow-slab md:aspect-[4/5]" {...{ fetchpriority: "high" }} />
+          <figcaption className="absolute bottom-3 left-3 rounded bg-stone/90 px-3 py-1.5 text-xs font-medium text-soil">Podjazd z płyt · realizacja firmy</figcaption>
         </figure>
       </div>
       <div className="bond h-14 border-y border-line" aria-hidden />
@@ -106,14 +112,21 @@ function Hero() {
   );
 }
 
-const SERVICES = [
-  {
-    name: "Kostka brukowa",
-    text: "Układanie kostki brukowej przy domu i na podwórku. Klienci piszą, że kostka jest ułożona „solidnie, równo i bardzo estetycznie”.",
-    source: "Marta Mallon, opinia Google",
-  },
-  { name: "Ogrodzenia", text: "Wykonawstwo ogrodzeń.", pending: "rodzaje ogrodzeń do potwierdzenia" },
-  { name: "Drogi i dojazdy", text: "Budowa dróg.", pending: "zakres prac do potwierdzenia" },
+const SERVICES: { name: string; img: string; alt: string; text: string; quote?: string; who?: string }[] = [
+  { name: "Podjazdy", img: bramaPodjazd, alt: "Podjazd z kostki za przesuwną bramą",
+    text: "Kostka lub płyty na podjeździe, razem z profilowaniem terenu i podbudową. Także na pochyłej działce.",
+    quote: "w 3-4 dni wykonali mi 140m2 podjazdu wraz z profilowaniem i podbudową gruntu", who: "Dawid Izbrandt" },
+  { name: "Tarasy i dojścia", img: taras, alt: "Taras z płyt przy nowym domu",
+    text: "Tarasy z kostki i płyt, opaski wokół domu, ścieżki z płyt w grysie.",
+    quote: "zleciłem jeszcze wykonanie tarasu z kostki", who: "Dawid Izbrandt" },
+  { name: "Ogrodzenia", img: ogrodzenie, alt: "Ogrodzenie panelowe z furtką i chodnikiem z kostki",
+    text: "Ogrodzenia posesji, także murowane z pustaków, razem z kostką przy wjeździe.",
+    quote: "ogrodzenia z pustaków. Wszystko wykonali jak należy", who: "Dawid Izbrandt" },
+  { name: "Drogi i place", img: placHala, alt: "Plac z kostki przed halą",
+    text: "Większe powierzchnie: place z kostki przed halami i budowa dróg." },
+  { name: "Teren i zima", img: skarpa, alt: "Koparka przy układaniu kostki na skarpie",
+    text: "Przygotowanie terenu pod trawnik, a zimą odśnieżanie.",
+    quote: "kompleksowym przygotowaniu terenu pod trawnik (…) zimą firma świadczyła u nas usługi odśnieżania", who: "Stefan Nimcewicz" },
 ];
 
 function Services() {
@@ -122,16 +135,22 @@ function Services() {
       <div className="container">
         <Reveal>
           <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">Co robimy</h2>
-          <p className="mt-3 max-w-prose text-clay">Brukarstwo z Czapli pod Gdańskiem. Jedna ekipa i jeden numer: {PHONE}.</p>
+          <p className="mt-3 max-w-prose text-clay">Jedna ekipa od podbudowy po ostatnią kostkę. Zadzwoń: {PHONE}.</p>
         </Reveal>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
-            <Reveal key={s.name} delay={i * 80}>
-              <article className="h-full rounded-md border border-line border-l-[6px] border-l-edge bg-stone p-6 shadow-slab">
-                <h3 className="text-2xl font-bold">{s.name}</h3>
-                <p className="mt-3 leading-relaxed text-clay">{s.text}</p>
-                {s.source && <p className="mt-3 text-sm text-clay/80">{s.source}</p>}
-                {s.pending && <p className="mt-4"><Pending>{s.pending}</Pending></p>}
+            <Reveal key={s.name} delay={(i % 3) * 80} className={i === 0 ? "md:col-span-2" : ""}>
+              <article className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-stone shadow-slab">
+                <div className="overflow-hidden">
+                  <img src={s.img} alt={s.alt} loading="lazy" className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${i === 0 ? "aspect-[4/3] md:aspect-[16/8]" : "aspect-[4/3]"}`} />
+                </div>
+                <div className="flex flex-1 flex-col border-t-[6px] border-edge p-6">
+                  <h3 className="text-2xl font-bold">{s.name}</h3>
+                  <p className="mt-2 leading-relaxed text-clay">{s.text}</p>
+                  {s.quote && (
+                    <blockquote className="mt-4 text-sm italic text-soil/80">„{s.quote}” <span className="not-italic text-clay">· {s.who}</span></blockquote>
+                  )}
+                </div>
               </article>
             </Reveal>
           ))}
@@ -142,10 +161,10 @@ function Services() {
 }
 
 const STEPS = [
-  { name: "Rozmowa i porada", text: `${OWNER} odpowiada na pytania i podpowiada, jakie rozwiązanie wybrać.`, proof: "„odpowiedział na wszystkie nasze pytania i fachowo doradził”", who: "Marta Mallon" },
-  { name: "Wycena", text: "Wycena obejmuje usługę wraz z materiałem albo samą usługę. Wybierasz, co Ci pasuje.", proof: "„Wycena obejmuje usługę wraz z materiałem albo samą usługę.”", who: "odpowiedź właściciela w Google" },
-  { name: "Ustalenia", text: "Prace idą zgodnie z ustaleniami. Jeśli coś się przesuwa, wiesz o tym wcześniej.", proof: "„niewielkie opóźnienie, o którym zostaliśmy wcześniej poinformowani”", who: "Eve Olio" },
-  { name: "Układanie", text: "Ekipa pracuje dokładnie i bez pośpiechu.", proof: "„jakość i staranność, a nie pośpiech”", who: "Eve Olio" },
+  { name: "Porada i materiał", text: `${OWNER} doradza rozwiązanie i pomaga wybrać materiał.`, proof: "„doradzili pomogli z wyborem materiału i pomogli zakupić go w świetnej cenie”", who: "Dariusz Stolc" },
+  { name: "Wycena", text: "Usługa z materiałem albo sama usługa, do tego szczegółowy kosztorys.", proof: "„profesjonalne podejście do wyceny fachowe doradztwo, oraz szczegółowy kosztorys prac”", who: "Kinga" },
+  { name: "W trakcie prac", text: "Wiesz, na jakim etapie jest praca, a całość idzie zgodnie z ustaleniami.", proof: "„czytelna wycena, rzetelne informacje o postępach prac”", who: "Magda Ostrawska" },
+  { name: "Odbiór", text: "Ekipa sprząta po sobie, a rozliczenie na koniec jest dokładne.", proof: "„dokładne rozliczenie na koniec projektu”", who: "michał kucyk" },
 ];
 
 function Process() {
@@ -174,6 +193,14 @@ function Process() {
   );
 }
 
+const GALLERY = [
+  { img: sciezka, alt: "Ścieżka z jasnych płyt w czarnym grysie przy ścianie domu" },
+  { img: podjazdGaraz, alt: "Czerwony podjazd z kostki do garażu" },
+  { img: droga, alt: "Droga asfaltowa z chodnikiem" },
+  { img: opaska, alt: "Opaska z kostki wokół nowego domu" },
+  { img: rabata, alt: "Rabata z obrzeżem i białym kamieniem wśród kostki" },
+];
+
 function Realizations() {
   return (
     <section id="realizacje" className="py-16 md:py-24">
@@ -181,22 +208,16 @@ function Realizations() {
         <Reveal className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
           <div>
             <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">Realizacje</h2>
-            <p className="mt-3 max-w-prose text-clay">Zdjęcia z prac firmy.</p>
+            <p className="mt-3 max-w-prose text-clay">Zdjęcia z wizytówki Google firmy.</p>
           </div>
           <a href={FB_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 self-start font-semibold text-edge underline decoration-2 underline-offset-4 md:self-auto">
             <Facebook className="h-4 w-4" /> Więcej na Facebooku
           </a>
         </Reveal>
-        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          <Reveal className="col-span-2 row-span-2">
-            <img src={rabata} alt="Kostka brukowa i rabata z obrzeżem przy domu" loading="lazy" className="h-full w-full rounded-[10px] object-cover" />
-          </Reveal>
-          {/* shortcut: miejsca na zdjęcia, podmienić na zdjęcia z Google/FB klienta */}
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Reveal key={i} delay={i * 60}>
-              <div className="flex aspect-square flex-col items-center justify-center gap-2 rounded-[10px] border-2 border-dashed border-line bg-stone p-3 text-center text-sm text-clay">
-                <Camera className="h-6 w-6" /> Czekam na zdjęcia z realizacji
-              </div>
+        <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+          {GALLERY.map((g, i) => (
+            <Reveal key={g.alt} delay={(i % 3) * 60} className={i === 0 ? "col-span-2" : ""}>
+              <img src={g.img} alt={g.alt} loading="lazy" className={`w-full rounded-[10px] object-cover ${i === 0 ? "aspect-[2/1] md:aspect-[8/3]" : "aspect-square md:aspect-[4/3]"}`} />
             </Reveal>
           ))}
         </div>
@@ -251,9 +272,7 @@ function Area() {
           <p className="mt-4 max-w-prose leading-relaxed text-clay">
             Baza firmy jest w Czaplach (gmina Żukowo), tuż przy granicy Gdańska. Adres: {STREET}, {POSTAL}.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <Pending>lista miejscowości dojazdu: do potwierdzenia z firmą</Pending>
-          </div>
+          <p className="mt-3 max-w-prose leading-relaxed text-clay">Nie wiesz, czy ekipa dojedzie na Twoją działkę? Jeden telefon i wszystko jasne.</p>
           <a href={PHONE_HREF} className="mt-6 inline-flex font-semibold text-edge underline decoration-2 underline-offset-4">
             Zapytaj, czy dojedziemy do Ciebie: {PHONE}
           </a>

@@ -46,23 +46,38 @@ export type Review = { author: string; when: string; text: string };
 // Prawdziwe opinie z wizytówki Google (skrócone, bez zmian w treści).
 export const REVIEWS: Review[] = [
   {
+    author: "Dawid Izbrandt",
+    when: "2 lata temu",
+    text: "Chłopaki w 3-4 dni wykonali mi 140m2 podjazdu wraz z profilowaniem i podbudową gruntu. A z racji pochyłej działki nie było to takie proste zadanie. Test równo położonej kostki przeprowadziłem zimą przy odśnieżaniu i jest ok.",
+  },
+  {
     author: "Marta Mallon",
     when: "3 miesiące temu",
     text: "Pan Mateusz odpowiedział na wszystkie nasze pytania i fachowo doradził najlepsze rozwiązania. Realizacja przebiegła szybko i sprawnie, a ekipa spisała się na medal. Kostka została ułożona solidnie, równo i bardzo estetycznie.",
   },
   {
+    author: "Mirek Sten",
+    when: "rok temu",
+    text: "Świetni fachowcy, wykonanie pracy jest na najwyższym poziomie, komunikatywność tak samo a co do porządku pozostawianym po wykonaniu pracy to jestem pod wrażeniem.",
+  },
+  {
+    author: "Krystian Solarski",
+    when: "2 lata temu",
+    text: "Tak jak się umówiliśmy tak wszystko zostało zrobione. Panowie wykonali pracę we wcześniej ustalonym terminie, szybko i solidnie.",
+  },
+  {
     author: "Eve Olio",
     when: "3 tygodnie temu",
-    text: "Realizacja przebiegła zgodnie z ustaleniami. Pojawiło się niewielkie opóźnienie, o którym zostaliśmy wcześniej poinformowani, ale efekt końcowy oraz wszystkie dodatkowe prace wykonane przez ekipę w pełni to rekompensują. Przede wszystkim jakość i staranność, a nie pośpiech.",
+    text: "Widać ogromną dokładność, zaangażowanie i indywidualne podejście do klienta. Przede wszystkim jakość i staranność, a nie pośpiech, byle tylko wykonać i zainkasować pieniądze.",
   },
   {
     author: "Paulina Lewandowska",
     when: "4 miesiące temu",
-    text: "Po znalezieniu innej ekipy napotkaliśmy jednak kilka problemów i wtedy pan Mateusz okazał się niezwykle pomocny. Poświęcił swój czas na rozmowy telefoniczne, wyjaśnił, na co zwracać uwagę i co jest najważniejsze podczas realizacji prac. (…) usłyszeliśmy tylko: „Trzeba sobie pomagać, od tego jestem, żeby pomóc”.",
+    text: "Na koniec chcieliśmy odwdzięczyć się za poświęcony czas i fachowe porady, jednak usłyszeliśmy tylko: „Trzeba sobie pomagać, od tego jestem, żeby pomóc”.",
   },
   {
-    author: "Wiktoria Jurków",
-    when: "2 tygodnie temu",
-    text: "Zdjęcia mówią same za siebie, a liczne pozytywne opinie tylko potwierdzają, że warto jej zaufać. Z całego serca polecam!",
+    author: "Jakub Domosławski",
+    when: "2 lata temu",
+    text: "Elastyczne podejście i wyrozumiałość w przypadku zmiany koncepcji. To już kolejny raz jak miałem okazje skorzystać z usług Pana Grabowskiego.",
   },
 ];
